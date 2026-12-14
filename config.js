@@ -4,15 +4,14 @@
 
 window.PANEL_CONFIG = {
   // 1) Proyecto de Firebase PROPIO del panel (README, paso 1).
-  //    Mientras ponga «PEGA…», el panel funciona en modo prueba: guarda solo en este dispositivo.
-  firebase: {
-    apiKey: "PEGA_AQUI_TU_API_KEY",
-    authDomain: "panel-familiar.firebaseapp.com",
-    databaseURL: "https://panel-familiar-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "panel-familiar",
-    storageBucket: "panel-familiar.firebasestorage.app",
-    messagingSenderId: "",
-    appId: ""
+    firebase: {
+    apiKey: "AIzaSyB93Nyw1D2LQUXQ2pxZSvc_05leJvKev8Q",
+    authDomain: "panel-familiar-a5d60.firebaseapp.com",
+    databaseURL: "https://panel-familiar-a5d60-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "panel-familiar-a5d60",
+    storageBucket: "panel-familiar-a5d60.firebasestorage.app",
+    messagingSenderId: "685665372631",
+    appId: "1:685665372631:web:b295c08411a600a3476392"
   },
 
   // 2) Misión Saber (ya rellenado): el panel solo LEE la XP diaria de Darío y Hugo.
