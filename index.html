@@ -314,7 +314,7 @@ const coleDe = f => (C.cole || {})[f];
 function hayCole(f) { if (dsem(f) >= 6) return false; const c = coleDe(f); return !(c && c.sin); }
 function gruposCole(f) { const c = coleDe(f); if (!c || c.sin) return []; return c.g || grupoPrincipal([c.p2, c.p1]); }
 function semana(lun) { return (C.semanas || {})[lun] || {}; }
-function modoPadres(lun, d) { const x = semana(lun)[d]; if (x && x.modo) return x.modo; if (d >= 6) return 'familia'; return aj().modos[d] || 'tupper'; }
+function modoPadres(lun, d) { const x = semana(lun)[d]; if (x && x.modo) return x.modo; if (d >= 6 || !hayCole(sumarDias(lun, d - 1))) return 'familia'; return aj().modos[d] || 'tupper'; } // sin cole: coméis todos juntos
 // recetas usadas en los días anteriores a «desde» (para no repetir)
 function recientes(desde, dias) {
   const r = {}, lim = sumarDias(desde, -dias);
@@ -450,9 +450,9 @@ V.semana = () => {
     if (cole) html += `<div class="slot"><span class="ic">🏫</span><div class="tx cole"><div class="et">Cole (niños)</div>${c ? esc([c.p1, c.p2].filter(Boolean).join(' · ')) + `<div class="g">${gruposCole(f).map(g => `<span class="tag a">${GRUPOS[g][0]} ${GRUPOS[g][1]}</span>`).join(' ')}</div>` : '<span class="muted">Sin menú del cole</span>'}</div></div>`;
     if (slots.includes('comida')) html += celda(d, 'comida', x.comida, d >= 6 ? 'Comida en familia' : 'Comida en casa (sin cole)', '🍽️');
     // padres
-    const modos = d <= 5 ? `<div class="modos">${[['tupper', '🥡 Tupper'], ['casa', '🏠 Casa'], ['fuera', '🚫 Fuera']].map(m => `<button class="${modo === m[0] ? 'on' : ''}" onclick="cambiarModo(${d},'${m[0]}')">${m[1]}</button>`).join('')}</div>` : '';
+    const modos = d <= 5 ? `<div class="modos">${(cole ? [['tupper', '🥡 Tupper'], ['casa', '🏠 Casa'], ['fuera', '🚫 Fuera']] : [['familia', '👪 Con los niños'], ['tupper', '🥡 Tupper'], ['fuera', '🚫 Fuera']]).map(m => `<button class="${modo === m[0] ? 'on' : ''}" onclick="cambiarModo(${d},'${m[0]}')">${m[1]}</button>`).join('')}</div>` : '';
     if (slots.includes('padres')) html += celda(d, 'padres', x.padres, 'Comida de los padres', '👩', modos);
-    else if (d <= 5) html += `<div class="slot"><span class="ic">👩</span><div class="tx"><div class="et">Comida de los padres</div><span class="muted">${modo === 'fuera' ? 'Coméis fuera' : 'Con la comida en casa'}</span><br>${modos}</div></div>`;
+    else if (d <= 5) html += `<div class="slot"><span class="ic">👩</span><div class="tx"><div class="et">Comida de los padres</div><span class="muted">${modo === 'fuera' ? 'Coméis fuera' : 'Coméis con los niños'}</span><br>${modos}</div></div>`;
     html += celda(d, 'cena', x.cena, 'Cena en familia', '🌙', '', slots.includes('primero') ? x.primero : undefined);
     html += '</div>';
   }
